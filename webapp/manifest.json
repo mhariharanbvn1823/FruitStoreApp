@@ -1,0 +1,84 @@
+{
+    "sap.app":{
+        "id" : "myFirstProject",
+        "type": "application",
+        "applicationVersion" : "1.0.0",
+        "title":"FruitStore",
+         "description": "appDescription"
+    },
+
+    "sap.ui" : {
+        "technology" : "UI5",
+        "deviceTypes": {
+            "desktop" : true,
+            "tablet":true,
+            "phone":false
+        }
+    },
+
+    "sap.ui5" : {
+        "dependencies":{
+            "libs":{
+                "sap.m":{},
+                "sap.ui.vbm":{}
+            }
+        },
+
+        "models" : {
+            "" : {
+                "type" : "sap.ui.model.json.JSONModel",
+                "uri" : "./model/fruits.json"
+            }
+        },
+        "rootView" : {
+            "id" : "idAppView",
+            "viewName" : "myFirstProject.view.appView",
+            "type" : "XML"
+             
+        },
+
+        "routing":{
+            "config":{
+                "routerClass" : "sap.m.routing.Router",
+                "viewPath":"myFirstProject.view",
+                "viewType":"XML",
+                "controlId" : "idSplitApp",
+                "transition":"slide"
+                
+            },
+            "routes":[
+                {
+                    "name" : "homePage",
+                    "pattern":"",
+                    "target":["master","empty"]
+                },
+
+                {
+                    "name" : "detail",
+                    "pattern":"item/{id}",
+                    "target":["master","detail"]
+                }
+            ],
+
+            "targets":{
+                "master":{
+                    "viewName":"master",
+                    "id" : "idMaster",
+                    "controlAggregation" : "masterPages"
+                },
+                "detail" :{
+                    "viewName" : "detail",
+                    "id":"idDetail",
+                    "controlAggregation":"detailPages"
+                },
+                "empty":{
+                    "id" : "idEmpty",
+                    "viewName" : "empty",
+                    "controlAggregation" :"detailPages"
+                    
+                }
+            }
+        }
+
+    }
+}

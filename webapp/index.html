@@ -1,0 +1,27 @@
+<html>
+    <head>  
+
+        <script src="https://ui5.sap.com/resources/sap-ui-core.js"
+                data-sap-ui-libs="sap.m,sap.ui.vbm"
+                data-sap-ui-theme="sap_fiori_3_dark"
+                data-sap-ui-resource-roots='{ "myFirstProject": "./" }'
+                data-sap-ui-xx-bindingSyntax="complex">    
+
+        </script>
+
+        <script>    
+            /* create a component container */
+
+            var oComponent = new sap.ui.core.ComponentContainer({
+                name : "myFirstProject"
+            });
+            oComponent.placeAt("idContainer");
+        </script>
+        
+    </head>
+    <body class="sapUiBody">  
+        <div id = "idContainer">
+
+        </div>
+    </body>
+</html>

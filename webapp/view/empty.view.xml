@@ -1,0 +1,10 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m" 
+          controllerName="myFirstProject.controller.emptyPage">
+    <Page >
+        <IllustratedMessage description="choose from master view"
+                            illustrationtype="NoSearchResults"
+                            title="Search Favourite Fruits">
+        </IllustratedMessage>
+    </Page>
+</mvc:View>

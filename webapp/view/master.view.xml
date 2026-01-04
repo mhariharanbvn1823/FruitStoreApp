@@ -1,0 +1,23 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" 
+        xmlns="sap.m"
+        controllerName="myFirstProject.controller.masterPage">
+    <Page showNavButton="true" title="Fruits">
+        <SearchField liveChange="onLiveChange" placeholder="Search your Fruits.."></SearchField>
+        <List id="idFruitList" items="{/fruits}" mode="SingleSelectMaster" itemPress="onItemSelect">
+            <ObjectListItem title="{name}"
+                            type="Navigation"
+                             navigated="false">
+                <firstStatus>
+                    <ObjectStatus text="{path :'availability',
+                                        formatter : '.oFormatter.getStatusText'}"
+                                   state="{path :'availability',
+                                        formatter : '.oFormatter.getStatus'}">
+                    </ObjectStatus>
+                </firstStatus>
+                <attributes>
+                    <ObjectAttribute text="season-{season}"></ObjectAttribute>
+                </attributes>
+            </ObjectListItem>
+        </List>
+    </Page>
+</mvc:View>

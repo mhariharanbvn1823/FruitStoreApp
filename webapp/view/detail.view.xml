@@ -1,0 +1,175 @@
+<mvc:View  xmlns:form="sap.ui.layout.form"  xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc" 
+        xmlns="sap.m"
+        xmlns:t="sap.ui.table"
+        xmlns:vbm="sap.ui.vbm"
+        xmlns:l="sap.ui.layout"
+        controllerName="myFirstProject.controller.detailPage">
+    <Page title="DetailSection">
+      <!-- <FormattedText htmlText= "{ path :'name',
+                                   formatter : '.oFormatter.getHtmlText' }" /> -->
+        <!-- <VBox id="idVbox" width="100px" height="100px">
+
+                <Image src="{image}" fitType=""> 
+                   <layoutData>
+                        <FlexItemData maxHeight="10px" maxWidth="10px"></FlexItemData>
+                   </layoutData>
+                </Image>
+        </VBox> -->
+        <!-- <f:GridContainer id="idGrid">
+                <la
+                <FormattedText htmlText= "{ path :'name',
+                                formatter : '.oFormatter.getHtmlText' }" />
+                <VBox ></VBox>
+                <Image src="{image}" > 
+                   <layoutData>
+                        <f:GridContainerItemLayoutData rows="2" columns="2"></f:GridContainerItemLayoutData>
+                   </layoutData>
+                </Image>
+        width="50rem"
+        </f:GridContainer> -->
+        <HBox id="idGrid" columnGap="5rem"  >
+           <VBox >
+              <Image src="{image}" width="300px" height="300px"/> 
+            </VBox>
+            <VBox >
+                <FormattedText htmlText= "{ path :'name',
+                        formatter : '.oFormatter.getHtmlText' }" />
+                <HBox alignItems="Center">
+                        <Label text="Ratings:"></Label>
+                        <RatingIndicator value="{Ratings}"
+                                        iconSize="1.24rem" 
+                                        iconHovered="sap-icon://thumb-up" />
+                </HBox>
+                <!-- <VBox rowGap="1.24rem"  items="{prodDescr}" visible="false">
+                        <HBox columnGap="1rem">
+                                <items>
+                                <Label text="{label}"></Label>
+                                <Text text="{value}"></Text>
+                                </items>
+                        </HBox>
+                </VBox> -->
+                <!-- <VBox > -->
+                <form:SimpleForm content="{prodDescr/}" title="Product Spec">
+                                
+                        <Label />
+                        <Text text="{ 
+                                     parts: [ 'label' , 'value' ] ,
+                                     formatter:'.oFormatter.putSimpleForm'}"></Text>            
+                </form:SimpleForm>
+                <!-- </VBox> -->
+            </VBox>
+        
+        </HBox>
+        <IconTabBar tabsOverflowMode="StartAndEnd" 
+                        applyContentPadding="false"
+                        select="onIconTabSelect">
+           <items>
+              <IconTabFilter icon="sap-icon://supplier" text="Suppliers" key="supplier" >
+              </IconTabFilter>
+              <IconTabFilter icon="sap-icon://map-2" text="City" key="city" tooltip="Display Cities where fruits famous for">
+              </IconTabFilter>
+           </items>
+              <content>
+                <t:Table  id="idTable"
+                        alternateRowColors="true" 
+                        showNoData="true" rows="{/supplier}"
+                        enableSelectAll="false" selectionMode="Single" 
+                        visibleRowCount="4"
+                        columnHeaderHeight="20"
+                        visible="{/iconTab/supplier}">
+                    <t:extension>
+                        <Toolbar >
+                                <ToolbarSpacer ></ToolbarSpacer>
+                                <Button icon="sap-icon://sort" tooltip="only filter Company Name" press="filterCompany">
+                                </Button>
+                        </Toolbar>
+                    </t:extension>
+                    <t:columns>
+                        <t:Column  sorted="true">
+                        <t:label>
+                             <Label text="Company"></Label>
+                        </t:label>
+                          <t:template>
+                                <Text text="{name}"></Text>
+                          </t:template>
+                        </t:Column>
+
+                        <t:Column >
+                        <t:label>
+                             <Label text="Contact Person"></Label>
+                        </t:label>
+                          <t:template>
+                                <Text text="{person}"></Text>
+                          </t:template>
+                        </t:Column>
+
+                        <t:Column >
+                        <t:label>
+                             <Label text="Contact"></Label>
+                        </t:label>
+                          <t:template>
+                                <Input value="{contactNo}" type="Tel"></Input>
+                          </t:template>
+                        </t:Column>
+
+                        <t:Column >
+                        <t:label>
+                             <Label text="City" ></Label>
+                        </t:label>
+                          <t:template>
+                                <Text text="{city}"></Text>
+                          </t:template>
+                        </t:Column>
+
+
+                    </t:columns>
+                </t:Table>
+                <!-- <l:FixFlex class="fixFlexVertical" visible="{/iconTab/city}">
+                <l:flexContent>
+                        <vbm:AnalyticMap id="vbi" width="100%" xmlns:l="sap.ui.layout" height="100%"
+                                initialPosition="0;10;0" regionClick="onRegionClick"
+                                regionContextMenu="onRegionContextMenu">
+                        </vbm:AnalyticMap>
+                </l:flexContent>
+                </l:FixFlex> -->
+	<l:FixFlex class="fixFlexFixedSize" visible="{/iconTab/city}">
+		<l:flexContent>
+			<vbm:AnalyticMap id="vbi" width="100%" xmlns:l="sap.ui.layout"
+				height="100%" initialPosition="0;10;0" regionClick="onRegionClick"
+				regionContextMenu="onRegionContextMenu">
+                                <vbm:regions>
+                                        <vbm:Region color="#ff0000"
+                                                    code="IN-TN">
+                                        </vbm:Region>
+                                </vbm:regions>
+				<vbm:resources>
+					<vbm:Resource name="PinGreen.png"
+						src="test-resources/sap/ui/vbm/demokit/media/images/Green_Pin.png">
+					</vbm:Resource>
+				</vbm:resources>
+				<vbm:vos>
+					<vbm:Spots items="{/Spots}" click="onClickItem"
+						contextMenu="onContextMenuItem">
+						<vbm:Spot position="{pos}" tooltip="{tooltip}" type="{type}"
+							text="{text}" click="onClickSpot" contextMenu="onContextMenuSpot" />
+					</vbm:Spots>
+					
+				</vbm:vos>
+				<!-- <vbm:legend>
+					<vbm:Legend id="legend" caption="Legend">
+						<vbm:LegendItem text="Default spot" image="PinBlue.png" />
+						<vbm:LegendItem text="Spot with icon" image="PinGreen.png" />
+						<vbm:LegendItem text="Spot with 1 digit" image="PinRed.png" />
+						<vbm:LegendItem text="Spot with 3 digits" image="PinOrange.png" />
+						<vbm:LegendItem text="Spot with 5 digits" image="PinGrey.png" />
+					</vbm:Legend>
+				</vbm:legend> -->
+			</vbm:AnalyticMap>
+		</l:flexContent>
+	</l:FixFlex>
+        
+              </content>
+        </IconTabBar>
+        
+    </Page>
+</mvc:View>
