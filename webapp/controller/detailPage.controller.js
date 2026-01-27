@@ -16,12 +16,14 @@ sap.ui.define(["myFirstProject/controller/baseController",
                 this.oRouter =this.getOwnerComponent().getRouter();
                 // this.hel = oBaseController.getContextPath();
                 this.oRouter.getRoute("detail").attachMatched(this.routeCall,this);
+                this.fruitId = null;
             },
             // checkSupplier:,
             sFruitName : null,
             routeCall : function(oEvent){
                 // debugger;
             var sPath = "/fruits/" + oEvent.getParameter("arguments").id;
+            this.fruitId = sPath;
             var oVbox = this.getView().byId("idGrid");
             oVbox.bindObject(sPath)
             
@@ -89,6 +91,52 @@ sap.ui.define(["myFirstProject/controller/baseController",
                     supplier : bSupplier,
                     city : bCity
                 });
+            },
+            goToCart : function(){
+                debugger;
+                this.oRouter.navTo("myCart");
+
+            },
+            priceTotal : function(myProduct){
+                var iTotal = 0;
+                var oModel = this.getOwnerComponent().getModel();
+                Object.entries(myProduct).forEach(([key,value])=>{
+                    iTotal +=  value.Qty * value.price;
+                });
+
+                oModel.setProperty("/Total",iTotal);
+            },
+            addCartItem:function(){
+                debugger;
+                var oModel = this.getOwnerComponent().getModel();
+                var myProduct = oModel.getProperty("/cartItems");
+
+                var oObj = oModel.getProperty(this.fruitId);
+                oObj.Qty = this.getView().byId("idOrdQty").getValue();
+
+                var bDupli = false;
+                var sMsgPop = "Added to Cart Successfully";
+                Object.entries(myProduct).forEach((key,value)=> {
+                    if(JSON.stringify(key[1]) === JSON.stringify(oObj)){
+                        bDupli = true;
+                        sMsgPop = "Updated the Cart Successfully";
+                    }
+                });
+                if(!bDupli){
+                    myProduct.push(oObj);
+                }
+                oModel.setProperty("/cartItems",myProduct);
+
+                this.priceTotal(myProduct);
+
+                sap.ui.require(["sap/m/MessageToast"] ,
+                                function(oToast){
+                                    oToast.show(sMsgPop,{animationDuration : 500,
+                                                         duration : 500
+                                    });
+                                }
+                );
+
             }
 
             })

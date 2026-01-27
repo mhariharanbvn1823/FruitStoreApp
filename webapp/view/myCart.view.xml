@@ -1,0 +1,35 @@
+<mvc:View xmlns:statusindicator="sap.suite.ui.commons.statusindicator" xmlns:mvc = "sap.ui.core.mvc" 
+          xmlns="sap.m"
+          controllerName="myFirstProject.controller.myCartPage">
+    <Page title="My Cart🛒" 
+    showNavButton="true" navButtonPress="onExitCartView">
+        <List id="idCartList" items="{/cartItems}" mode="Delete" delete="onDeleteItem"
+              updateFinished="updFooter" >
+        <items>
+        <ObjectListItem icon="{image}"
+                        intro="{name}" 
+                        title="{healthBenefit}"
+                        number="{price}"
+                        numberUnit="INR"
+                        type="Active"
+                        >
+        <firstStatus >
+            <ObjectStatus title="Order Quantity" text="{Qty}"></ObjectStatus>
+        </firstStatus>
+        </ObjectListItem>
+       </items>
+        <noData>
+        	<IllustratedMessage 
+                            illustrationType="sapIllus-NoEntries"/>
+			
+        </noData>
+        </List>
+        <StandardListItem info="Amount : {/Total}  INR" title="Total" visible="{= ${/Total} > 0 ? true : false }"></StandardListItem>
+        <footer>
+         <Toolbar >
+         <ToolbarSpacer ></ToolbarSpacer>
+         <Button id="idPayment" text="Proceed to Payments" type="Success" press="doPayment" ></Button>
+         </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

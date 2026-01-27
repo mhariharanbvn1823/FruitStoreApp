@@ -1,0 +1,78 @@
+<core:FragmentDefinition xmlns:vbm="sap.ui.vbm" xmlns:form="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns="sap.m">
+    <Dialog id="idFragDialog" contentHeight="80%"
+                              contentWidth="80%" title="Payment Section">
+
+    <content>
+    <NavContainer >
+     <Wizard finishButtonText="Complete My order" >
+        <steps>
+            <WizardStep title="Billing Address"  validated="{/wizStep/1}" icon="sap-icon://addresses">
+                <content>
+                    <form:SimpleForm title="Fill the Form" columnsL="2" columnsXL="2" columnsM="2"
+                                                    
+                                    editable="true" emptySpanXL="2" emptySpanL="2">
+                        <Label text="Name"></Label>
+                        <Input placeholder="Enter your Name" value="{/payDetail/billTo/name}"></Input>
+                        <Label text="House No/Postal" ></Label>
+                        <Input placeholder="House Number" value="{/payDetail/billTo/housenum}"/>
+                        <Input placeholder="Postal Code" value="{/payDetail/billTo/postal}"/>
+ 
+                        <Label text="Street/phone"></Label>
+                        <Input placeholder="Street Name" value="{/payDetail/billTo/street}"></Input>
+                        <Input placeholder="Contact" value="{/payDetail/billTo/phone}"></Input>
+                        <Label text="Country"></Label>
+                        <Input placeholder="Country" value="{/payDetail/billTo/country}"></Input> 
+                        <Input placeholder="pincode" value="{/payDetail/billTo/pincode}" type="Number"></Input>
+                    </form:SimpleForm>
+                    <Button icon="sap-icon://validate" text="validate" press="onValidate"></Button>
+                </content>
+            </WizardStep>
+            <WizardStep validated="{/wizStep/2}" title="Shipping Address" icon="sap-icon://shipping-status">
+                <content>
+                    <Toolbar >
+                        <ToolbarSpacer ></ToolbarSpacer>
+                        <Switch change="onAddCopy"></Switch>
+                        <Text text="Same as Billing Address"></Text>
+                    </Toolbar>
+                    <form:SimpleForm title="Fill the Form" columnsL="2" columnsXL="2" columnsM="2"
+                                                    
+                                    editable="true" emptySpanXL="2" emptySpanL="2">
+                        <Label text="Name"></Label>
+                        <Input placeholder="Enter your Name" value="{/payDetail/shipTo/name}"></Input>
+                        <Label text="House No/Postal" ></Label>
+                        <Input placeholder="House Number" value="{/payDetail/shipTo/housenum}"/>
+                        <Input placeholder="Postal Code" value="{/payDetail/shipTo/postal}"/>
+ 
+                        <Label text="Street/phone"></Label>
+                        <Input placeholder="Street Name" value="{/payDetail/shipTo/street}"></Input>
+                        <Input placeholder="Contact" value="{/payDetail/shipTo/phone}"></Input>
+                        <Label text="Country"></Label>
+                        <Input placeholder="Country" value="{/payDetail/shipTo/country}"></Input> 
+                        <Input placeholder="pincode" value="{/payDetail/shipTo/pincode}" type="Number"></Input>
+                    </form:SimpleForm>
+                    <Button icon="sap-icon://validate" text="validate" press="onValidate"></Button>
+                </content>
+            </WizardStep>
+            <WizardStep title="Place order"
+                        validated="{/wizStep/3}" complete="goNextStep" icon="sap-icon://credit-card">
+                <content>
+                    <VBox >
+                    <Title text="Payment Method" ></Title>
+                    <RadioButtonGroup >
+                        
+                        <RadioButton text="Cash On Delivery (COD)" selected="true"/>
+                        <RadioButton text="Online Payment" enabled="false" tooltip="Currently Service is not possible"/>
+                    </RadioButtonGroup >
+                    </VBox>
+                </content>
+            </WizardStep>
+        </steps>
+     </Wizard>
+     </NavContainer>
+    </content>
+    <endButton>
+        <Button text="Abort Process" press="closePayment" type="Emphasized"></Button>
+    </endButton>
+
+    </Dialog>
+</core:FragmentDefinition>

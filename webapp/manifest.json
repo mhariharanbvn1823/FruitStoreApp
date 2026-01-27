@@ -57,6 +57,11 @@
                     "name" : "detail",
                     "pattern":"item/{id}",
                     "target":["master","detail"]
+                },
+                {
+                    "name" : "myCart",
+                    "pattern" : "mycart",
+                    "target":["master","myCart"]
                 }
             ],
 
@@ -76,6 +81,11 @@
                     "viewName" : "empty",
                     "controlAggregation" :"detailPages"
                     
+                },
+                "myCart":{
+                    "id": "idCart",
+                    "viewName": "myCart",
+                    "controlAggregation" : "detailPages"
                 }
             }
         }

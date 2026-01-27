@@ -111,7 +111,7 @@
 			"color": "brown",
 			"taste": "neutral",
 			"size": "small", 
-			"price": 8000,
+			"price": 80,
 			"Ratings":4.3,
 			"curr": "INR",
 			"healthBenefit": "helps in digestion, controls blood pressure, great for skin and hair",
@@ -146,7 +146,7 @@
 			"color": "yellow",
 			"taste": "alkaline",
 			"size": "medium",
-			"price": 3200,
+			"price": 32,
 			"Ratings":3,
 			"curr": "INR",
 			"healthBenefit": "powers the brain, reduces depression, scavenges harmful oxygen-free radicals",
@@ -181,7 +181,7 @@
 			"color": "yellow",
 			"taste": "citrus",
 			"size": "large",
-			"price": 48558,
+			"price": 50,
 			"curr": "INR",
 			"Ratings":5,
 			"healthBenefit": "helps improve eye and oral health, boosts immunity",
@@ -321,7 +321,7 @@
 			"color": "yellow",
 			"taste": "neutral",
 			"size": "medium",
-			"price": 18,
+			"price": 38,
 			"Ratings":5,
 			"curr": "INR",
 			"healthBenefit": "fights against lung cancer, protects from UV rays, beneficial for skin",
@@ -601,7 +601,7 @@
 			"color": "blue",
 			"taste": "berries",
 			"size": "small",
-			"price": 900,
+			"price": 90,
 			"Ratings":4.5,
 			"curr": "INR",
 			"healthBenefit": "improves brain power, stops thyroid problems",
@@ -636,7 +636,7 @@
 			"color": "black",
 			"taste": "berries",
 			"size": "small",
-			"price": 280,
+			"price": 180,
 			"Ratings":5,
 			"curr": "INR",
 			"healthBenefit": "improves brain power, stops thyroid problems",
@@ -938,5 +938,36 @@
 				"pos": "78.4740613;17.360589;0"
 			}
 
-		]
+		],
+	"cartItems":[],
+
+	"payDetail" :{
+
+		"billTo" : {
+			"name" : "",
+			"phone" : "",
+			"housenum" : "",
+			"postal" : "",
+			"country": "",
+			"pincode" : ""
+		},
+
+		"shipTo" : {
+			"name" : "",
+			"phone" : "",
+			"housenum" : "",
+			"postal" : "",
+			"country": "",
+			"pincode" : ""
+		}
+	},
+
+	"wizStep" : 
+	{
+		"1" : false,
+		"2" : false,
+		"3" : true
+	},
+
+	"Total" : 0
 }

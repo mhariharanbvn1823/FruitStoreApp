@@ -1,12 +1,13 @@
 <mvc:View xmlns:mvc="sap.ui.core.mvc" 
         xmlns="sap.m"
         controllerName="myFirstProject.controller.masterPage">
-    <Page showNavButton="true" title="Fruits">
+    <Page showNavButton="true" title="Fresh Fruit Store">
         <SearchField liveChange="onLiveChange" placeholder="Search your Fruits.."></SearchField>
         <List id="idFruitList" items="{/fruits}" mode="SingleSelectMaster" itemPress="onItemSelect">
             <ObjectListItem title="{name}"
                             type="Navigation"
-                             navigated="false">
+                             navigated="false"
+                             >
                 <firstStatus>
                     <ObjectStatus text="{path :'availability',
                                         formatter : '.oFormatter.getStatusText'}"
@@ -14,6 +15,11 @@
                                         formatter : '.oFormatter.getStatus'}">
                     </ObjectStatus>
                 </firstStatus>
+                <secondStatus>
+                    <ObjectStatus text="Price: {price}{curr}"
+                                   >
+                    </ObjectStatus>
+                </secondStatus>
                 <attributes>
                     <ObjectAttribute text="season-{season}"></ObjectAttribute>
                 </attributes>

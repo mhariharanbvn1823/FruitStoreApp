@@ -4,7 +4,16 @@
         xmlns:vbm="sap.ui.vbm"
         xmlns:l="sap.ui.layout"
         controllerName="myFirstProject.controller.detailPage">
-    <Page title="DetailSection">
+    <Page title="Explore Friuts">
+        <customHeader>
+          <Toolbar > 
+            <ToolbarSpacer ></ToolbarSpacer>
+            <Button text="My Cart" 
+                    icon="sap-icon://cart-5" 
+                    type="Emphasized" press="goToCart"></Button>
+          </Toolbar>
+        </customHeader>
+        
       <!-- <FormattedText htmlText= "{ path :'name',
                                    formatter : '.oFormatter.getHtmlText' }" /> -->
         <!-- <VBox id="idVbox" width="100px" height="100px">
@@ -56,6 +65,13 @@
                                      parts: [ 'label' , 'value' ] ,
                                      formatter:'.oFormatter.putSimpleForm'}"></Text>            
                 </form:SimpleForm>
+                <form:SimpleForm editable="true" layout="ColumnLayout">
+                        <Label text="Order Quantity"></Label>
+                        <StepInput id="idOrdQty" max="20" min="1" width="4rem"/>
+                        <Label ></Label>
+                        <Button text="Add To Cart" width="8rem" type="Success" press="addCartItem"/>
+                </form:SimpleForm>
+                
                 <!-- </VBox> -->
             </VBox>
         
@@ -108,7 +124,7 @@
                              <Label text="Contact"></Label>
                         </t:label>
                           <t:template>
-                                <Input value="{contactNo}" type="Tel"></Input>
+                                <Input value="{contactNo}" type="Tel" editable="false"></Input>
                           </t:template>
                         </t:Column>
 

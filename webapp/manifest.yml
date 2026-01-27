@@ -1,0 +1,5 @@
+applications:
+  - name : Project1
+  - buildpacks:
+    - nodejs_buildpack 
+
